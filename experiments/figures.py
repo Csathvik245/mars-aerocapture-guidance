@@ -7,7 +7,7 @@ import pandas as pd
 from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.patches import Patch
 from aerocapture import settings as S
-from aerocapture.evolved_guidance import N_KNOTS, SPEED_FAST, SPEED_SLOW, TIME_END, TIME_START
+from aerocapture.evolved_guidance import N_KNOTS, SPEED_FAST, SPEED_SLOW, TIME_END, TIME_START, gains
 from aerocapture.scenarios import CONDITIONS, make_scenarios, nominal_scenario
 from aerocapture.simulator import CAPTURED, NOMINAL_ATM, density
 from experiments.capture_maps import ANGLE_ERRORS, DENSITY
@@ -150,7 +150,7 @@ def advantage(run):
 
 
 def tails(run):
-    fig, axes = plt.subplots(2, 3, figsize=(11, 6.5), sharey=True, sharex=True)
+    fig, axes = plt.subplots(2, 3, figsize=(11, 7), sharey=True, sharex=True)
     for ax, condition in zip(axes.flat, CONDITIONS):
         for m in METHODS:
             d = run.read(file_name(condition, m), "test")
@@ -160,14 +160,11 @@ def tails(run):
         ax.set(title=condition.capitalize(), xscale="log", yscale="log")
     axes[0, 0].set_ylabel("Flights at or above this cost (%)")
     axes[1, 0].set_ylabel("Flights at or above this cost (%)")
-    for ax in (axes[1, 0], axes[1, 1], axes[0, 2]):
+    for ax in axes[1]:
         ax.set_xlabel("Delta-v (m/s)")
-        ax.tick_params(labelbottom=True)
-    axes[1, 2].axis("off")
     handles, names = axes[0, 0].get_legend_handles_labels()
-    axes[1, 2].legend(handles, names, loc="center")
-    axes[1, 2].text(0.5, 0.05, f"Gray line: worst 5%\nFailures count as {S.FAILURE_DELTA_V:.0f} m/s", ha="center",
-                    transform=axes[1, 2].transAxes, color=GRAY)
+    fig.legend(handles, names, loc="outside lower center", ncol=3,
+               title=f"Gray line: worst 5%. Failures count as {S.FAILURE_DELTA_V:.0f} m/s.")
     save(run, fig, "10_worst_case_tails")
 
 
@@ -245,8 +242,9 @@ def repeat_runs(run):
 
 
 def heat_and_load(run):
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
-    for ax, column, label in zip(axes, ("peak_heat_W_cm2", "peak_g"), ("Peak heating (W/cm2)", "Peak load (Earth g)")):
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
+    for ax, column, label in zip(axes, ("peak_heat_W_cm2", "heat_load_kJ_cm2", "peak_g"),
+                                 ("Peak heating (W/cm2)", "Total heat (kJ/cm2)", "Peak load (Earth g)")):
         for i, m in enumerate(METHODS):
             data = [run.read(file_name(c, m), "test")[column] for c in CONDITIONS]
             box = ax.boxplot(data, positions=np.arange(len(CONDITIONS)) + (i - 1) * 0.25, widths=0.18, whis=(0.5, 99.5),
@@ -258,6 +256,58 @@ def heat_and_load(run):
         ax.grid(axis="x", visible=False)
     fig.legend(handles=[Patch(color=COLOR[m], label=m) for m in METHODS], loc="outside lower center", ncol=3)
     save(run, fig, "15_heating_and_load")
+
+
+def success(run):
+    d = run.read("tests/summary.csv", "test")
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
+    y = np.arange(len(CONDITIONS))[::-1]
+    for ax, column, goal, label in ((axes[0], "capture_rate_pct", S.SUCCESS_CAPTURE_PCT, "Flights captured (%)"),
+                                    (axes[1], "delta_v_p99", S.SUCCESS_DELTA_V_P99, "99th percentile delta-v (m/s)")):
+        for i, m in enumerate(METHODS):
+            ax.plot(d[d.method == m].set_index("condition").loc[CONDITIONS][column], y + (1 - i) * 0.2, MARK[m],
+                    ms=8, color=COLOR[m], label=m)
+        ax.axvline(goal, color=INK, lw=1.2, ls="--")
+        ax.set(xlabel=label, title=f"Goal: {'at least' if column == 'capture_rate_pct' else 'at most'} {goal:g}")
+        ax.grid(axis="y", visible=False)
+    axes[1].set_xscale("log")
+    axes[0].set_yticks(y, [c.capitalize() for c in CONDITIONS])
+    handles, names = axes[0].get_legend_handles_labels()
+    fig.legend(handles, names, loc="outside lower center", ncol=3)
+    save(run, fig, "17_success_goals")
+
+
+def rolling(run):
+    dots(run, "mean_roll_deg", "Average rolling per flight (deg)", "How much each method rolls the vehicle", "18_total_rolling")
+
+
+def gain_plot(run):
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.8))
+    speed = np.linspace(SPEED_FAST, SPEED_SLOW, 50)
+    for law, style in zip(run.laws("closed"), ("-", "--", ":")):
+        values = np.array([gains(np.array(law["genes"]), (SPEED_FAST - v) / (SPEED_FAST - SPEED_SLOW)) for v in speed])
+        for ax, k in zip(axes, (0, 1)):
+            ax.plot(speed / 1e3, values[:, k], color=COLOR[CLOSED_GA], ls=style, lw=2, label=f"Run {law['run']}")
+    for ax, title in zip(axes, ("KP: reaction to the error", "KD: reaction to its rate of change")):
+        ax.set(title=title, xlabel="Speed (km/s)")
+        ax.invert_xaxis()
+        ax.legend()
+    save(run, fig, "19_evolved_gains")
+
+
+def strategy(run):
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
+    for m in METHODS:
+        t = run.fly_trace(m, nominal_scenario())
+        axes[0].plot(t[:, 2] / 1e3, t[:, 1] / 1e3, color=COLOR[m], ls=LINE[m], lw=2, label=m)
+        axes[1].plot(t[:, 2] / 1e3, np.degrees(t[:, 4]), color=COLOR[m], ls=LINE[m], lw=2)
+    axes[0].set(xlabel="Speed (km/s)", ylabel="Altitude (km)", title="Path through the atmosphere")
+    axes[1].set(xlabel="Speed (km/s)", ylabel="Bank angle (deg)", title="Steering strategy")
+    for ax in axes:
+        ax.invert_xaxis()
+    handles, names = axes[0].get_legend_handles_labels()
+    fig.legend(handles, names, loc="outside lower center", ncol=3)
+    save(run, fig, "20_steering_strategy")
 
 
 def main(run):
@@ -278,3 +328,7 @@ def main(run):
     computing(run)
     heat_and_load(run)
     repeat_runs(run)
+    success(run)
+    rolling(run)
+    gain_plot(run)
+    strategy(run)

@@ -33,7 +33,11 @@ def summarize(condition, method, flights, hopeless, repeats):
         "mean_delta_v_captured": flights[captured, 1].mean() if captured.any() else np.nan,
         "worst5_delta_v": worst_5_percent(dv), "worst5_low": low, "worst5_high": high,
         "worst5_delta_v_captured": worst_5_percent(flights[captured, 1]) if captured.any() else np.nan,
+        "delta_v_p99": np.percentile(dv, 99),
         "max_heat_W_cm2": flights[:, 4].max(), "max_g": flights[:, 5].max(),
+        "max_heat_load_kJ_cm2": flights[:, 6].max(), "mean_roll_deg": flights[:, 7].mean(),
+        "meets_capture_goal": 100 * captured.mean() >= S.SUCCESS_CAPTURE_PCT,
+        "meets_fuel_goal": np.percentile(dv, 99) <= S.SUCCESS_DELTA_V_P99,
     }
 
 
@@ -50,7 +54,8 @@ def main(run):
             pd.DataFrame({
                 "scenario": np.arange(n), "status": flights[:, 0].astype(int), "delta_v": flights[:, 1],
                 "apoapsis_error_km": np.where(captured, (flights[:, 2] - S.R_APO_TARGET) / 1e3, np.nan),
-                "peak_heat_W_cm2": flights[:, 4], "peak_g": flights[:, 5], "unsavable": hopeless.astype(int),
+                "peak_heat_W_cm2": flights[:, 4], "peak_g": flights[:, 5],
+                "heat_load_kJ_cm2": flights[:, 6], "roll_deg": flights[:, 7], "unsavable": hopeless.astype(int),
                 "entry_angle_deg": np.degrees(scenarios[:, 0]), "density_multiplier": scenarios[:, 1],
             }).to_csv(run.results / file_name(condition, method), index=False, float_format="%.5g")
             dv[method] = with_failures(flights)

@@ -39,6 +39,15 @@ def rk4(r, v, gam, bank, atm, cl, cd, dt):
 
 
 @njit(cache=True)
+def roll(bank, rate, command, max_rate, max_accel, dt):
+    gap = command - bank
+    wanted = min(max_rate, math.sqrt(1.6 * max_accel * abs(gap)), abs(gap) / dt)
+    wanted = wanted if gap >= 0 else -wanted
+    rate += min(max(wanted - rate, -max_accel * dt), max_accel * dt)
+    return bank + rate * dt, rate
+
+
+@njit(cache=True)
 def orbit(r, v, gam):
     energy = v * v / 2 - S.MU / r
     h = r * v * math.cos(gam)
@@ -59,10 +68,15 @@ def delta_v(ra, rp):
 
 
 @njit(cache=True)
-def fly_constant_bank(r, v, gam, bank, atm, cl, cd, dt):
+def fly_constant_bank(r, v, gam, bank, atm, cl, cd, dt, jump_time=1e9, jump=1.0):
     qmax = gmax = t = 0.0
     hmin = r
+    jumped = False
     while t < S.T_MAX:
+        if not jumped and t >= jump_time:
+            atm = atm.copy()
+            atm[0] *= jump
+            jumped = True
         rho = density(r - S.R_MARS, atm)
         qmax = max(qmax, S.K_SUTTON_GRAVES * math.sqrt(rho / S.NOSE_RADIUS) * v**3 / 1e4)
         gmax = max(gmax, 0.5*rho*v*v*S.AREA/S.MASS*math.sqrt(cl*cl + cd*cd)/S.G_EARTH)

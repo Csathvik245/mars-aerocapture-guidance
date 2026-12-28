@@ -4,7 +4,7 @@ from aerocapture import settings as S
 from aerocapture.scenarios import (CONDITIONS, PICK_SEED, TEST_SEEDS, TRAIN_SEEDS, TUNE_SEED,
                                    make_scenarios, nominal_scenario, with_failures)
 from aerocapture.predictor_corrector import DEFAULT_PARAMS, fly_pc_many
-from aerocapture.simulator import NOMINAL_ATM
+from aerocapture.simulator import NOMINAL_ATM, roll
 from experiments import common
 from experiments.capture_maps import grid
 from experiments.common import FULL, Run
@@ -18,7 +18,7 @@ def test_test_seeds_are_never_used_in_training():
 
 
 def test_failures_are_charged():
-    flights = np.array([[1, 20.0, 0, 0, 0, 0], [2, np.nan, 0, 0, 0, 0]])
+    flights = np.array([[1, 20.0, 0, 0, 0, 0, 0, 0], [2, np.nan, 0, 0, 0, 0, 0, 0]])
     assert with_failures(flights).tolist() == [20.0, S.FAILURE_DELTA_V]
 
 
@@ -47,3 +47,21 @@ def test_changed_settings_stop_the_experiment(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "GAMMA_ENTRY_DEG", -99.0)
     with pytest.raises(SystemExit):
         run.freeze_settings()
+
+
+def test_density_jump_changes_the_flight():
+    s = np.array([nominal_scenario()] * 2)
+    s[1, 14:16] = 150.0, 1.4
+    flights = fly_pc_many(DEFAULT_PARAMS, s, NOMINAL_ATM)
+    assert flights[0, 4] != flights[1, 4]
+
+
+def test_roll_respects_limits_and_arrives():
+    bank = rate = 0.0
+    for _ in range(200):
+        old = rate
+        bank, rate = roll(bank, rate, 90.0, S.BANK_RATE_LIMIT_DEG, S.BANK_ACCEL_LIMIT_DEG, S.DT)
+        assert abs(rate) <= S.BANK_RATE_LIMIT_DEG + 1e-9
+        assert abs(rate - old) <= S.BANK_ACCEL_LIMIT_DEG * S.DT + 1e-9
+        assert bank < 91
+    assert abs(bank - 90) < 0.1

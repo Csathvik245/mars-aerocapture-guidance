@@ -35,20 +35,20 @@ def train(law, pop_size, gens, n_scen, run, verbose=True):
     history, champions = [], []
     for g in range(gens):
         scen = make_scenarios(n_scen, TRAIN_SEEDS + 10_000 * run + g)
-        s = score(fly_population(law, pop, scen, S.FAILURE_DELTA_V))
+        s = score(fly_population(law, pop, scen, S.FAILURE_DELTA_V, S.ROLL_PENALTY))
         champions.append(pop[np.argmin(s)].copy())
         history.append((g, s.min(), np.median(s)))
         if verbose and (g % 10 == 0 or g == gens - 1):
             print(f"generation {g:3d}   best {s.min():8.1f}   middle {np.median(s):8.1f}")
         pop = next_generation(pop, s, lower, upper, rng)
     champions = np.array(champions)
-    s = score(fly_population(law, champions, make_scenarios(2000, PICK_SEED), S.FAILURE_DELTA_V))
+    s = score(fly_population(law, champions, make_scenarios(2000, PICK_SEED), S.FAILURE_DELTA_V, S.ROLL_PENALTY))
     return champions[np.argmin(s)], s.min(), pd.DataFrame(history, columns=["generation", "best", "median"])
 
 
 def train_and_save(name, law_name, run, pop, gens, n_scen, folder):
     law = CLOSED if law_name == "closed" else OPEN
-    fly_population(law, LOWER[law][None, :].copy(), make_scenarios(1, 0), S.FAILURE_DELTA_V)
+    fly_population(law, LOWER[law][None, :].copy(), make_scenarios(1, 0), S.FAILURE_DELTA_V, S.ROLL_PENALTY)
     t = time.perf_counter()
     genes, picked, history = train(law, pop, gens, n_scen, run)
     t = time.perf_counter() - t

@@ -2,7 +2,7 @@ import json, time
 import numpy as np
 import pandas as pd
 from aerocapture.predictor_corrector import DEFAULT_PARAMS, fly_pc_many
-from aerocapture.scenarios import make_scenarios, score, with_failures, PICK_SEED, TUNE_SEED
+from aerocapture.scenarios import make_scenarios, score, training_cost, PICK_SEED, TUNE_SEED
 from aerocapture.simulator import NOMINAL_ATM
 
 NAMES = ["update_period_s", "min_bank_deg", "max_bank_deg", "filter_gain", "start_g", "bank_rate_deg_s"]
@@ -14,7 +14,7 @@ def random_params(rng):
 
 
 def evaluate(params, scenarios):
-    return float(score(with_failures(fly_pc_many(params, scenarios, NOMINAL_ATM)))[0])
+    return float(score(training_cost(fly_pc_many(params, scenarios, NOMINAL_ATM)))[0])
 
 
 def main(run):
