@@ -23,6 +23,6 @@ All values are in `aerocapture/settings.py`.
 | `AERO_UNSEEN` | 10 to 20% | Approved project plan |
 | Altitude, speed and drag sensor errors | 2 km, 1.2 m/s, 0.3 m/s^2 (3 sigma) | Gelly 2026, Table 1, medium regime |
 | `NAV_ANGLE_3SIGMA_DEG`, `NAV_JITTER_3SIGMA` | 0.02 deg, 0.1 m/s^2 | Assumptions |
-| `FAILURE_DELTA_V` | about 1508 m/s | Calculated: cost of entering the same orbit with rockets alone |
+| `FAILURE_DELTA_V` | about 1507 m/s | Calculated: cost of entering the same orbit with rockets alone |
 | `MAP_TOLERANCE_KM` | 1000 km | Choice, not final |
 | Corridor to match | -12.9 to -11.0 deg | Matz et al., p. 4 |

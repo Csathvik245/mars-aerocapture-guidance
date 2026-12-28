@@ -21,9 +21,30 @@ python -m pip install -r requirements.txt
 python -m pytest
 python -m experiments.validate
 python -m experiments.choose_entry_angle
-python -m experiments.plot_flight
-python -m aerocapture.train_ga --law closed --pop 30 --gens 15 --scenarios 100
+python run_experiment.py --quick
 ```
+`--quick` is a small practice run. It saves to `practice/`, which is not uploaded.
+
+The full experiment has six steps, run in this order:
+```
+python run_experiment.py tune
+python run_experiment.py train
+python run_experiment.py test
+python run_experiment.py maps
+python run_experiment.py timing
+python run_experiment.py figures
+```
+
+| Step | What it does | Saved in |
+|---|---|---|
+| `tune` | 60 random settings for the predictor-corrector | `results/tuning/` |
+| `train` | Genetic algorithm, 3 runs each for the closed-loop and open-loop laws | `results/training/` |
+| `test` | 10,000 new flights per method in each of 5 conditions | `results/tests/` |
+| `maps` | 50 by 50 capture maps | `results/maps/` |
+| `timing` | Time per guidance step over 100,000 steps | `results/timing/` |
+| `figures` | 16 graphs | `figures/` |
+
+Status codes in the test files: 1 captured, 2 crashed, 3 escaped.
 
 ## Simplifications
 - Mars does not rotate, and there is no wind.
