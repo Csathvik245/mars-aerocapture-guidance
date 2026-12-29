@@ -1,0 +1,19 @@
+condition,method,flights,capture_rate_pct,capture_rate_savable_pct,unsavable_pct,mean_delta_v_captured,worst5_delta_v,worst5_low,worst5_high,worst5_delta_v_captured,delta_v_p99,max_heat_W_cm2,max_g,max_heat_load_kJ_cm2,mean_roll_deg,meets_capture_goal,meets_fuel_goal
+training-like,Predictor-corrector,10000,99.91,99.91,0,14.511,45.888,30.841,66.459,19.067,19.61,72.332,2.085,11.277,192.8,True,True
+training-like,Open-loop GA,10000,85.83,85.83,0,525.41,1510.4,1509.1,1511.9,1391.3,1507,100.04,7.4176,11.163,433.31,False,False
+training-like,Closed-loop GA,10000,100,100,0,15.549,20.547,20.437,20.649,20.547,21.187,71.507,1.8954,10.54,300.89,True,True
+dust storm,Predictor-corrector,10000,100,100,0,67.574,126.42,121.72,131.17,126.42,140.96,76.619,2.3888,10.322,60.502,True,False
+dust storm,Open-loop GA,10000,2.02,2.02,0,1233.6,1508.9,1508,1509.8,1571.8,1507,112.63,15.745,12.817,443.09,False,False
+dust storm,Closed-loop GA,10000,100,100,0,46.839,65.685,64.841,66.633,65.685,67.765,77.269,2.3727,9.7449,363.67,True,False
+vehicle errors,Predictor-corrector,10000,99.74,99.74,0,14.604,97.876,70.354,130.72,20.425,21.339,75.812,2.1202,12.668,191.08,True,True
+vehicle errors,Open-loop GA,10000,80.43,80.43,0,525.39,1514,1511.4,1517,1397.1,1507,110.68,8.4189,11.488,433.07,False,False
+vehicle errors,Closed-loop GA,10000,99.94,99.94,0,15.557,38.798,26.704,53.613,20.948,21.629,75.036,2.0112,11.534,301.21,True,True
+sensor errors,Predictor-corrector,10000,99.89,99.89,0,16.303,56.476,38.357,77.561,23.776,23.856,72.511,2.0507,11.386,291.22,True,True
+sensor errors,Open-loop GA,10000,86.05,86.05,0,516.02,1511.6,1510.1,1513.3,1398.4,1507,101.63,7.384,11.02,432.95,False,False
+sensor errors,Closed-loop GA,10000,99.98,99.98,0,16.769,29.373,23.344,38.26,23.432,24.663,71.315,1.877,10.505,767.53,True,True
+density jumps,Predictor-corrector,10000,95.59,95.619,0.03,45.979,1354.3,1244.4,1458,177.71,1507,83.796,2.9164,11.721,165.5,False,False
+density jumps,Open-loop GA,10000,81.65,81.675,0.03,535.81,1517.8,1515.1,1520.9,1438.6,1508.8,111.65,9.3451,11.559,433.42,False,False
+density jumps,Closed-loop GA,10000,99.83,99.86,0.03,38.843,193.19,171.98,218.01,145.88,171.52,84.507,2.7102,11.625,389.96,True,False
+all combined,Predictor-corrector,10000,100,100,0,101.56,382.24,369.09,395.76,382.24,451.68,91.383,3.6036,11.907,112.96,True,False
+all combined,Open-loop GA,10000,4.52,4.52,0,1248.4,1546.9,1538.2,1556.5,1901.7,1514,143.3,25.072,14.901,440.07,False,False
+all combined,Closed-loop GA,10000,100,100,0,68.738,216.41,208.23,225,216.41,252.25,91.418,3.4781,11.471,625.61,True,False

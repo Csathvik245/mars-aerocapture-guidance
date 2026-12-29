@@ -1,0 +1,7 @@
+condition,advantage,low,high
+training-like,25.34,10.29,45.93
+dust storm,60.74,56.565,65.005
+vehicle errors,59.079,34.931,85.948
+sensor errors,27.103,9.434,46.223
+density jumps,1161.1,1052.9,1257.9
+all combined,165.83,159.99,171.96
