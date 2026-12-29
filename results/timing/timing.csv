@@ -1,0 +1,4 @@
+method,ms_per_step,ms_per_step_sd,steps_timed,times_faster_than_pc,preparation_seconds,preparation_flights
+Predictor-corrector,0.325954,0.0623288,100000,1,188.305,17000
+Open-loop GA,7.542e-06,1.68308e-06,100000,43218.5,229.08,4400000
+Closed-loop GA,0.000110832,1.28522e-05,100000,2940.97,240.634,4400000
