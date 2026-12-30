@@ -1,0 +1,21 @@
+condition,version,failures,flights,worst5_delta_v,worst5_delta_v_captured,mean_roll_deg
+training-like,Evolved law,1,5000,26.444,20.493,299.6
+training-like,"Law, strong feedback early",0,5000,20.07,20.07,1357.5
+training-like,"Law, no feedback",3201,5000,1507,397.02,200.74
+training-like,Predictor-corrector,5,5000,49.902,20.099,194.08
+training-like,"Predictor-corrector, wide limits",15,5000,109.57,20.154,245.36
+dust storm,Evolved law,0,5000,66.222,66.222,362.89
+dust storm,"Law, strong feedback early",0,5000,67.002,67.002,912.01
+dust storm,"Law, no feedback",2331,5000,1507,1283.5,213.13
+dust storm,Predictor-corrector,0,5000,125.17,125.17,59.663
+dust storm,"Predictor-corrector, wide limits",0,5000,84,84,127.66
+density jumps,Evolved law,4,5000,163.87,141.52,389.83
+density jumps,"Law, strong feedback early",10,5000,202.57,147.06,1246
+density jumps,"Law, no feedback",3211,5000,1507,636.73,198.91
+density jumps,Predictor-corrector,207,5000,1284,174.22,164.38
+density jumps,"Predictor-corrector, wide limits",284,5000,1507,177.83,222.25
+all combined,Evolved law,0,5000,208.01,208.01,627.31
+all combined,"Law, strong feedback early",3,5000,201.48,185.26,899.26
+all combined,"Law, no feedback",2322,5000,1507,1261.2,212.72
+all combined,Predictor-corrector,0,5000,369.57,369.57,112.98
+all combined,"Predictor-corrector, wide limits",1,5000,203.55,198.2,190.63

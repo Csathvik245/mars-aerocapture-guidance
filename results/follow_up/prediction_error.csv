@@ -1,0 +1,169 @@
+condition,time_s,method,median_error,error_90th,flights
+training-like,100,Closed-loop GA,142.26,331.21,997
+training-like,100,Predictor-corrector,36.245,121.16,996
+training-like,110,Closed-loop GA,145.98,313.54,998
+training-like,110,Predictor-corrector,45.067,141.18,998
+training-like,120,Closed-loop GA,142.5,273.07,1000
+training-like,120,Predictor-corrector,48.386,144.35,1000
+training-like,130,Closed-loop GA,125.17,220.92,1000
+training-like,130,Predictor-corrector,39.291,112.1,1000
+training-like,140,Closed-loop GA,97.774,166.5,1000
+training-like,140,Predictor-corrector,21.234,79.394,1000
+training-like,150,Closed-loop GA,69.824,112.85,1000
+training-like,150,Predictor-corrector,13.031,43.941,1000
+training-like,160,Closed-loop GA,48.023,79.106,1000
+training-like,160,Predictor-corrector,11.728,31.186,1000
+training-like,170,Closed-loop GA,31.283,58.928,1000
+training-like,170,Predictor-corrector,11.754,31.243,1000
+training-like,180,Closed-loop GA,20.06,45.33,1000
+training-like,180,Predictor-corrector,11.373,30.231,1000
+training-like,190,Closed-loop GA,14.591,35.808,1000
+training-like,190,Predictor-corrector,9.9394,27.744,1000
+training-like,200,Closed-loop GA,10.701,27.437,1000
+training-like,200,Predictor-corrector,8.6468,23.712,1000
+training-like,210,Closed-loop GA,7.4417,21.307,1000
+training-like,210,Predictor-corrector,6.7938,19.304,1000
+training-like,220,Closed-loop GA,5.2233,16.271,1000
+training-like,220,Predictor-corrector,5.2241,14.913,1000
+training-like,230,Closed-loop GA,4.013,11.207,1000
+training-like,230,Predictor-corrector,3.7758,10.604,1000
+training-like,240,Closed-loop GA,2.6175,7.9202,1000
+training-like,240,Predictor-corrector,2.6114,7.6241,1000
+training-like,250,Closed-loop GA,1.8939,5.5349,1000
+training-like,250,Predictor-corrector,1.9068,5.5797,1000
+training-like,260,Closed-loop GA,1.3119,3.5515,1000
+training-like,260,Predictor-corrector,1.3331,3.5733,1000
+training-like,270,Closed-loop GA,0.79121,2.3471,1000
+training-like,270,Predictor-corrector,0.79569,2.3503,1000
+training-like,280,Closed-loop GA,0.51336,1.4978,1000
+training-like,280,Predictor-corrector,0.51263,1.501,1000
+training-like,290,Closed-loop GA,0.31692,1.0216,1000
+training-like,290,Predictor-corrector,0.31809,1.0197,1000
+training-like,300,Closed-loop GA,0.19161,0.58978,1000
+training-like,300,Predictor-corrector,0.19231,0.58685,1000
+dust storm,100,Closed-loop GA,94.46,225.14,258
+dust storm,100,Predictor-corrector,527.83,707.91,52
+dust storm,110,Closed-loop GA,152.39,321.74,692
+dust storm,110,Predictor-corrector,304.58,472.85,411
+dust storm,120,Closed-loop GA,150.46,248.33,1000
+dust storm,120,Predictor-corrector,46.9,124.45,1000
+dust storm,130,Closed-loop GA,134.44,171.74,1000
+dust storm,130,Predictor-corrector,73.756,118.34,1000
+dust storm,140,Closed-loop GA,123.79,154.16,1000
+dust storm,140,Predictor-corrector,86.056,122.6,1000
+dust storm,150,Closed-loop GA,112.13,141.95,1000
+dust storm,150,Predictor-corrector,87.321,119.21,1000
+dust storm,160,Closed-loop GA,97.467,128.75,1000
+dust storm,160,Predictor-corrector,81.768,111.05,1000
+dust storm,170,Closed-loop GA,81.003,113.69,1000
+dust storm,170,Predictor-corrector,71.746,101.14,1000
+dust storm,180,Closed-loop GA,65.681,95.203,1000
+dust storm,180,Predictor-corrector,60.737,88.011,1000
+dust storm,190,Closed-loop GA,51.024,77.069,1000
+dust storm,190,Predictor-corrector,48.494,73.586,1000
+dust storm,200,Closed-loop GA,37.932,60.141,1000
+dust storm,200,Predictor-corrector,36.787,58.206,1000
+dust storm,210,Closed-loop GA,27.024,43.267,1000
+dust storm,210,Predictor-corrector,26.645,42.423,1000
+dust storm,220,Closed-loop GA,18.732,29.92,1000
+dust storm,220,Predictor-corrector,18.492,29.681,1000
+dust storm,230,Closed-loop GA,12.566,20.89,1000
+dust storm,230,Predictor-corrector,12.516,20.776,1000
+dust storm,240,Closed-loop GA,8.2022,13.882,1000
+dust storm,240,Predictor-corrector,8.1827,13.854,1000
+dust storm,250,Closed-loop GA,5.2931,9.0646,1000
+dust storm,250,Predictor-corrector,5.2875,9.0584,1000
+dust storm,260,Closed-loop GA,3.3785,5.8556,1000
+dust storm,260,Predictor-corrector,3.3797,5.8527,1000
+dust storm,270,Closed-loop GA,2.0579,3.8295,1000
+dust storm,270,Predictor-corrector,2.0619,3.8346,1000
+dust storm,280,Closed-loop GA,1.1939,2.3446,1000
+dust storm,280,Predictor-corrector,1.1993,2.3445,1000
+dust storm,290,Closed-loop GA,0.69245,1.4455,1000
+dust storm,290,Predictor-corrector,0.70106,1.4485,1000
+dust storm,300,Closed-loop GA,0.38431,0.81725,1000
+dust storm,300,Predictor-corrector,0.39129,0.8224,1000
+density jumps,100,Closed-loop GA,207.38,555.64,978
+density jumps,100,Predictor-corrector,202.2,496.4,974
+density jumps,110,Closed-loop GA,224.47,576.34,982
+density jumps,110,Predictor-corrector,225.59,517.76,982
+density jumps,120,Closed-loop GA,245.88,598.64,996
+density jumps,120,Predictor-corrector,238.41,545.81,996
+density jumps,130,Closed-loop GA,216.73,522.64,1000
+density jumps,130,Predictor-corrector,201.74,484.07,1000
+density jumps,140,Closed-loop GA,166.78,433.05,1000
+density jumps,140,Predictor-corrector,151.23,410.18,1000
+density jumps,150,Closed-loop GA,117.54,343.31,1000
+density jumps,150,Predictor-corrector,106.31,336.63,1000
+density jumps,160,Closed-loop GA,83.495,276.69,1000
+density jumps,160,Predictor-corrector,76.382,280.03,1000
+density jumps,170,Closed-loop GA,57.265,220.82,1000
+density jumps,170,Predictor-corrector,46.945,213.3,1000
+density jumps,180,Closed-loop GA,41.966,168.29,1000
+density jumps,180,Predictor-corrector,30.006,164.16,1000
+density jumps,190,Closed-loop GA,29.664,130.78,1000
+density jumps,190,Predictor-corrector,22.044,131.61,1000
+density jumps,200,Closed-loop GA,19.686,96.659,1000
+density jumps,200,Predictor-corrector,15.698,98.87,1000
+density jumps,210,Closed-loop GA,11.456,68.686,1000
+density jumps,210,Predictor-corrector,10.88,70.551,1000
+density jumps,220,Closed-loop GA,6.9629,42.227,1000
+density jumps,220,Predictor-corrector,6.7966,43.569,1000
+density jumps,230,Closed-loop GA,4.347,22.524,1000
+density jumps,230,Predictor-corrector,4.3065,19.767,1000
+density jumps,240,Closed-loop GA,2.6837,8.8656,1000
+density jumps,240,Predictor-corrector,2.6078,8.7367,1000
+density jumps,250,Closed-loop GA,1.6873,6.8299,1000
+density jumps,250,Predictor-corrector,1.6878,6.7856,1000
+density jumps,260,Closed-loop GA,1.2725,5.0899,1000
+density jumps,260,Predictor-corrector,1.2671,4.8663,1000
+density jumps,270,Closed-loop GA,0.75621,3.3945,1000
+density jumps,270,Predictor-corrector,0.75861,3.3311,1000
+density jumps,280,Closed-loop GA,0.47547,2.2896,1000
+density jumps,280,Predictor-corrector,0.47108,2.3169,1000
+density jumps,290,Closed-loop GA,0.28018,1.5876,1000
+density jumps,290,Predictor-corrector,0.28144,1.5958,1000
+density jumps,300,Closed-loop GA,0.1735,1.0362,1000
+density jumps,300,Predictor-corrector,0.17245,1.043,1000
+all combined,100,Closed-loop GA,389.17,812.06,350
+all combined,100,Predictor-corrector,411.31,1149.1,62
+all combined,110,Closed-loop GA,277.13,587.94,675
+all combined,110,Predictor-corrector,372.54,833.02,405
+all combined,120,Closed-loop GA,220.61,517.93,936
+all combined,120,Predictor-corrector,218.51,508.06,906
+all combined,130,Closed-loop GA,174.44,402.92,997
+all combined,130,Predictor-corrector,147.85,363.38,997
+all combined,140,Closed-loop GA,141.53,325.3,1000
+all combined,140,Predictor-corrector,124.87,299.49,1000
+all combined,150,Closed-loop GA,114.75,274.93,1000
+all combined,150,Predictor-corrector,102.18,250.85,1000
+all combined,160,Closed-loop GA,97.175,225.38,1000
+all combined,160,Predictor-corrector,87.156,211.89,1000
+all combined,170,Closed-loop GA,79.049,184.01,1000
+all combined,170,Predictor-corrector,72.113,171.74,1000
+all combined,180,Closed-loop GA,61.882,148.79,1000
+all combined,180,Predictor-corrector,56.751,143.27,1000
+all combined,190,Closed-loop GA,48.524,109.75,1000
+all combined,190,Predictor-corrector,46.084,104.58,1000
+all combined,200,Closed-loop GA,36.029,84.658,1000
+all combined,200,Predictor-corrector,34.815,81.228,1000
+all combined,210,Closed-loop GA,26.624,61.262,1000
+all combined,210,Predictor-corrector,26.243,59.473,1000
+all combined,220,Closed-loop GA,18.2,43.41,1000
+all combined,220,Predictor-corrector,18.002,42.173,1000
+all combined,230,Closed-loop GA,12.5,31.1,1000
+all combined,230,Predictor-corrector,12.464,30.568,1000
+all combined,240,Closed-loop GA,8.3086,21.362,1000
+all combined,240,Predictor-corrector,8.2626,21.102,1000
+all combined,250,Closed-loop GA,5.3159,16.239,1000
+all combined,250,Predictor-corrector,5.3165,16.079,1000
+all combined,260,Closed-loop GA,3.4191,11.609,1000
+all combined,260,Predictor-corrector,3.4192,11.541,1000
+all combined,270,Closed-loop GA,2.094,8.2977,1000
+all combined,270,Predictor-corrector,2.1008,8.2891,1000
+all combined,280,Closed-loop GA,1.263,5.4547,1000
+all combined,280,Predictor-corrector,1.2704,5.4622,1000
+all combined,290,Closed-loop GA,0.72046,4.0798,999
+all combined,290,Predictor-corrector,0.72514,4.0798,999
+all combined,300,Closed-loop GA,0.40551,2.7804,998
+all combined,300,Predictor-corrector,0.41268,2.7853,998
